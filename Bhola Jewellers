@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Bhola Jewellers</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:#f4f4f4;
+}
+.box{
+  background:#fff;
+  padding:20px;
+  margin:20px auto;
+  max-width:1000px;
+  border-radius:8px;
+}
+input,button{
+  width:100%;
+  padding:8px;
+  margin:4px 0;
+}
+button{
+  background:#d4af37;
+  border:none;
+  font-weight:bold;
+}
+.hidden{display:none;}
+.grid{
+  display:grid;
+  grid-template-columns:1.2fr 1fr 1fr 1fr 1fr;
+  gap:5px;
+  margin-bottom:5px;
+}
+header,footer{text-align:center;}
+</style>
+</head>
+
+<body>
+
+<!-- REGISTER -->
+<div id="reg" class="box">
+  <header>
+    <h1>Bhola Jewellers</h1>
+    <p>Trusted Since 1930</p>
+  </header>
+
+  <input id="name" placeholder="Customer Name">
+  <input id="address" placeholder="Address">
+  <button onclick="enter()">Register & Enter</button>
+</div>
+
+<!-- SHOP -->
+<div id="shop" class="box hidden">
+
+<header>
+  <h1>Bhola Jewellers</h1>
+  <p>Near Bangla Chowk, Surajpur, Rohtas, Bihar</p>
+  <p>📞 9507288650 |
+    <a href="https://wa.me/919507288650" target="_blank">WhatsApp</a>
+  </p>
+  <b>Serving with Trust Since 1930</b>
+</header>
+
+<h2>Billing (5–8 Items)</h2>
+
+<div id="items"></div>
+
+<button onclick="addItem()">+ Add Item</button>
+
+<input id="paid" placeholder="Paid Amount ₹" oninput="calc()">
+
+<p><b>Grand Total:</b> ₹ <span id="total">0</span></p>
+<p><b>Baki Amount:</b> ₹ <span id="baki">0</span></p>
+
+<footer>
+  <p>Bhola Jewellers • Since 1930</p>
+</footer>
+
+</div>
+
+<script>
+let count=0,max=8;
+
+function enter(){
+  if(!name.value||!address.value){
+    alert("Name aur address zaroori hai");
+    return;
+  }
+  reg.classList.add("hidden");
+  shop.classList.remove("hidden");
+  for(let i=0;i<5;i++) addItem();
+}
+
+function addItem(){
+  if(count>=max) return;
+  count++;
+  let d=document.createElement("div");
+  d.className="grid";
+  d.innerHTML=
+   "<input placeholder='Item "+count+"'>"+
+   "<input placeholder='Carat/Silver'>"+
+   "<input placeholder='Weight (gm)'>"+
+   "<input placeholder='Rate ₹/gm'>"+
+   "<input placeholder='Making ₹'>";
+  d.querySelectorAll("input").forEach(i=>i.oninput=calc);
+  items.appendChild(d);
+}
+
+function calc(){
+  let total=0;
+  document.querySelectorAll('.grid').forEach(r=>{
+    let i=r.querySelectorAll('input');
+    let w=Number(i[2].value)||0;
+    let rate=Number(i[3].value)||0;
+    let m=Number(i[4].value)||0;
+    total+=w*rate+m;
+  });
+  let paid=Number(document.getElementById("paid").value)||0;
+  document.getElementById("total").innerText=total;
+  document.getElementById("baki").innerText=total-paid;
+}
+</script>
+
+</body>
+</html>
